@@ -1,0 +1,8 @@
+{
+  "description": "Compare inline rendering and generated CSS classes.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

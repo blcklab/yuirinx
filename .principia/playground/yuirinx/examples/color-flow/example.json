@@ -1,0 +1,8 @@
+{
+  "description": "Try deterministic colors for an unregistered grammar.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

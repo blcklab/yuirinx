@@ -1,0 +1,573 @@
+{
+  "title": "Yuirinx Playground",
+  "description": "A live syntax laboratory, theme gallery and language explorer.",
+  "defaultPlugin": "yuirinx",
+  "plugins": [
+    {
+      "id": "yuirinx",
+      "label": "Yuirinx Studio",
+      "description": "Interactive syntax highlighting with Yuirinx 0.1.4.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/yuirinx",
+        "version": "0.1.4",
+        "path": "dist/esm/index.js"
+      },
+      "imports": [
+        {
+          "id": "themes",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/themes/index.js"
+          }
+        },
+        {
+          "id": "typescript",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/typescript.js"
+          }
+        },
+        {
+          "id": "javascript",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/javascript.js"
+          }
+        },
+        {
+          "id": "json",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/json.js"
+          }
+        },
+        {
+          "id": "html",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/html.js"
+          }
+        },
+        {
+          "id": "css",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/css.js"
+          }
+        },
+        {
+          "id": "python",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/python.js"
+          }
+        },
+        {
+          "id": "rust",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/rust.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/yuirinx/examples",
+      "defaultExample": "studio",
+      "examples": [
+        {
+          "id": "studio",
+          "label": "Syntax Studio",
+          "description": "Explore live highlighting, edit source, switch themes and inspect measured tokens.",
+          "group": "Studio",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "themes",
+          "label": "Theme Gallery",
+          "description": "Compare the three original themes on the same editable source.",
+          "group": "Studio",
+          "order": 20,
+          "viewport": {
+            "preset": "responsive",
+            "height": 820
+          }
+        },
+        {
+          "id": "token-inspector",
+          "label": "Token Inspector",
+          "description": "Inspect semantic token types and UTF-16 offsets.",
+          "group": "Explore",
+          "order": 30,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "rendering",
+          "label": "Rendering Modes",
+          "description": "Compare inline rendering and generated CSS classes.",
+          "group": "Explore",
+          "order": 40,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "color-flow",
+          "label": "Color Flow",
+          "description": "Try deterministic colors for an unregistered grammar.",
+          "group": "Explore",
+          "order": 50,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "custom-grammar",
+          "label": "Custom Grammar",
+          "description": "A small orbit scripting language with real lexical rules.",
+          "group": "Explore",
+          "order": 60,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "custom-theme",
+          "label": "Theme Designer",
+          "description": "Edit four token colors and render a custom theme.",
+          "group": "Explore",
+          "order": 70,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "security",
+          "label": "Escaping Lab",
+          "description": "Verify literal source remains text rather than executable HTML.",
+          "group": "Explore",
+          "order": 80,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        },
+        {
+          "id": "performance",
+          "label": "Performance Lab",
+          "description": "Measure actual synchronous highlighting with a bounded 20-run benchmark.",
+          "group": "Explore",
+          "order": 90,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "label": "Web & Components",
+      "description": "Interactive syntax highlighting with Yuirinx 0.1.4.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/yuirinx",
+        "version": "0.1.4",
+        "path": "dist/esm/index.js"
+      },
+      "imports": [
+        {
+          "id": "themes",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/themes/index.js"
+          }
+        },
+        {
+          "id": "jsx",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/jsx.js"
+          }
+        },
+        {
+          "id": "tsx",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/tsx.js"
+          }
+        },
+        {
+          "id": "xml",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/xml.js"
+          }
+        },
+        {
+          "id": "scss",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/scss.js"
+          }
+        },
+        {
+          "id": "vue",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/vue.js"
+          }
+        },
+        {
+          "id": "svelte",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/svelte.js"
+          }
+        },
+        {
+          "id": "markdown",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/markdown.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/web/examples",
+      "defaultExample": "web-explorer",
+      "examples": [
+        {
+          "id": "web-explorer",
+          "label": "Web & Components",
+          "description": "Explore jsx, tsx, xml, scss, vue, svelte, markdown with live syntax highlighting and token inspection.",
+          "group": "Languages",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration & Query",
+      "description": "Interactive syntax highlighting with Yuirinx 0.1.4.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/yuirinx",
+        "version": "0.1.4",
+        "path": "dist/esm/index.js"
+      },
+      "imports": [
+        {
+          "id": "themes",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/themes/index.js"
+          }
+        },
+        {
+          "id": "yaml",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/yaml.js"
+          }
+        },
+        {
+          "id": "toml",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/toml.js"
+          }
+        },
+        {
+          "id": "ini",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/ini.js"
+          }
+        },
+        {
+          "id": "bash",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/bash.js"
+          }
+        },
+        {
+          "id": "dockerfile",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/dockerfile.js"
+          }
+        },
+        {
+          "id": "nginx",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/nginx.js"
+          }
+        },
+        {
+          "id": "graphql",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/graphql.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/configuration/examples",
+      "defaultExample": "configuration-explorer",
+      "examples": [
+        {
+          "id": "configuration-explorer",
+          "label": "Configuration & Query",
+          "description": "Explore yaml, toml, ini, bash, dockerfile, nginx, graphql with live syntax highlighting and token inspection.",
+          "group": "Languages",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Systems & Server",
+      "description": "Interactive syntax highlighting with Yuirinx 0.1.4.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/yuirinx",
+        "version": "0.1.4",
+        "path": "dist/esm/index.js"
+      },
+      "imports": [
+        {
+          "id": "themes",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/themes/index.js"
+          }
+        },
+        {
+          "id": "sql",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/sql.js"
+          }
+        },
+        {
+          "id": "php",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/php.js"
+          }
+        },
+        {
+          "id": "ruby",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/ruby.js"
+          }
+        },
+        {
+          "id": "go",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/go.js"
+          }
+        },
+        {
+          "id": "c",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/c.js"
+          }
+        },
+        {
+          "id": "cpp",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/cpp.js"
+          }
+        },
+        {
+          "id": "csharp",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/csharp.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/systems/examples",
+      "defaultExample": "systems-explorer",
+      "examples": [
+        {
+          "id": "systems-explorer",
+          "label": "Systems & Server",
+          "description": "Explore sql, php, ruby, go, c, cpp, csharp with live syntax highlighting and token inspection.",
+          "group": "Languages",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "label": "Application Languages",
+      "description": "Interactive syntax highlighting with Yuirinx 0.1.4.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/yuirinx",
+        "version": "0.1.4",
+        "path": "dist/esm/index.js"
+      },
+      "imports": [
+        {
+          "id": "themes",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/themes/index.js"
+          }
+        },
+        {
+          "id": "java",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/java.js"
+          }
+        },
+        {
+          "id": "kotlin",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/kotlin.js"
+          }
+        },
+        {
+          "id": "swift",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/swift.js"
+          }
+        },
+        {
+          "id": "dart",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/yuirinx",
+            "version": "0.1.4",
+            "path": "dist/esm/languages/dart.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/applications/examples",
+      "defaultExample": "applications-explorer",
+      "examples": [
+        {
+          "id": "applications-explorer",
+          "label": "Application Languages",
+          "description": "Explore java, kotlin, swift, dart with live syntax highlighting and token inspection.",
+          "group": "Languages",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 760
+          }
+        }
+      ]
+    }
+  ]
+}

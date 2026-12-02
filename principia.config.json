@@ -1,0 +1,18 @@
+{
+  "title": "Yuirinx",
+  "description": "Lightweight syntax highlighting for JavaScript and TypeScript.",
+  "project": {
+    "label": "blcklab/yuirinx",
+    "url": "https://github.com/blcklab/yuirinx"
+  },
+  "ref": "master",
+  "appearance": {
+    "theme": "graphite"
+  },
+  "content": {
+    "root": "docs"
+  },
+  "playground": {
+    "manifest": ".principia/playground.json"
+  }
+}

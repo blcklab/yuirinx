@@ -1,0 +1,8 @@
+{
+  "description": "Verify literal source remains text rather than executable HTML.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

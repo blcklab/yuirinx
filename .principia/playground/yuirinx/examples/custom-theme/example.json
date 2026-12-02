@@ -1,0 +1,8 @@
+{
+  "description": "Edit four token colors and render a custom theme.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

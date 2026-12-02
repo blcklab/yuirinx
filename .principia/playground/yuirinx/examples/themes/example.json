@@ -1,0 +1,8 @@
+{
+  "description": "Compare the three original themes on the same editable source.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 820
+  },
+  "autoRun": true
+}

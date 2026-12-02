@@ -1,0 +1,8 @@
+{
+  "description": "Explore live highlighting, edit source, switch themes and inspect measured tokens.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

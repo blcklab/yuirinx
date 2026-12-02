@@ -1,0 +1,8 @@
+{
+  "description": "Explore yaml, toml, ini, bash, dockerfile, nginx, graphql with live syntax highlighting and token inspection.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

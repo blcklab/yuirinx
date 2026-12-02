@@ -1,0 +1,8 @@
+{
+  "description": "A small orbit scripting language with real lexical rules.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

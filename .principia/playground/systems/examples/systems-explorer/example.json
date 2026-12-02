@@ -1,0 +1,8 @@
+{
+  "description": "Explore sql, php, ruby, go, c, cpp, csharp with live syntax highlighting and token inspection.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

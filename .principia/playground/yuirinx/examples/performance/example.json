@@ -1,0 +1,8 @@
+{
+  "description": "Measure actual synchronous highlighting with a bounded 20-run benchmark.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

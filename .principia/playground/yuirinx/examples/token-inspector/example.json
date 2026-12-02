@@ -1,0 +1,8 @@
+{
+  "description": "Inspect semantic token types and UTF-16 offsets.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}

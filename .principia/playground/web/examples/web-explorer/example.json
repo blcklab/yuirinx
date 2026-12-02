@@ -1,0 +1,8 @@
+{
+  "description": "Explore jsx, tsx, xml, scss, vue, svelte, markdown with live syntax highlighting and token inspection.",
+  "viewport": {
+    "preset": "responsive",
+    "height": 760
+  },
+  "autoRun": true
+}
