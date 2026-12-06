@@ -1,147 +1,41 @@
-# Rendering and Styling
+# Rendering and styling
 
-Yuirinx supports inline styles and semantic CSS classes.
+`highlight()` returns an escaped `<pre><code>` block. Inline styles are the default, so the chosen theme works without a theme stylesheet.
 
-## Inline mode
+## Use CSS classes
 
-Inline mode is the default. It requires no generated theme stylesheet.
-
-```ts
-const html = yuirinx.highlight(code, {
-  lang: "typescript",
-  theme: "yuirinx-noir",
-  mode: "inline",
-});
-```
-
-Tokens are rendered like:
-
-```html
-<span style="color:#ff7d9c;font-weight:600">const</span>
-```
-
-The wrapper receives the theme foreground and background colors.
-
-## Class mode
-
-Class mode emits semantic classes instead of token-level styles.
-
-```ts
-const html = yuirinx.highlight(code, {
-  lang: "typescript",
-  theme: "yuirinx-noir",
-  mode: "classes",
-});
-```
-
-```html
-<span class="tok-function tok-function-call">log</span>
-```
-
-Dot-separated token types receive every class in their hierarchy. This lets a
-`function.call` token inherit `.tok-function` styling while still allowing a
-more specific `.tok-function-call` override.
-
-Generate the matching CSS:
+Use `mode: "classes"` to style tokens through a stylesheet. This works with Content Security Policies that restrict inline styles.
 
 ```ts
 import { themeToCss } from "@blcklab/yuirinx";
 import { yuirinxNoir } from "@blcklab/yuirinx/theme/yuirinx-noir";
 
+const html = highlighter.highlight(code, {
+  lang: "typescript",
+  theme: yuirinxNoir,
+  mode: "classes",
+});
+
 const css = themeToCss(yuirinxNoir);
 ```
 
-Use class mode when you want:
+Serve `css` as a stylesheet alongside the rendered code. A `function.call` token gets both `tok-function` and `tok-function-call`, so you can style the group and override a specific token type.
 
-- A shared stylesheet
-- Theme switching through container classes
-- Content Security Policy rules that disallow inline styles
-- Full control over token presentation
+If you set `classPrefix`, use the same value in both calls. For a custom selector such as `.article-code`, set `preClass: "article-code"` on the code block.
 
-## Custom selector and prefix
+## Style the code block
 
-```ts
-const css = themeToCss(yuirinxNoir, {
-  selector: ".article-code",
-  classPrefix: "syntax-",
-});
-
-const html = yuirinx.highlight(code, {
-  lang: "typescript",
-  theme: "yuirinx-noir",
-  mode: "classes",
-  classPrefix: "syntax-",
-  preClass: "article-code",
-});
-```
-
-The `classPrefix` passed to both calls must match.
-
-## Unknown-language color flow
-
-Plaintext is the default fallback. For unsupported languages, custom DSLs, logs, or pseudocode, `color-lines` applies a deterministic palette from the active theme:
-
-```ts
-const html = yuirinx.highlight(code, {
-  lang: "my-company-dsl",
-  theme: "yuirinx-aurora",
-  fallback: "color-lines",
-});
-```
-
-This mode:
-
-- Runs only when the requested language is unavailable
-- Preserves and escapes every source character
-- Uses no randomness, so SSR and client output match
-- Works with inline and class rendering
-- Falls back to normal plaintext when no usable theme palette exists
-
-In class mode, `themeToCss()` automatically emits the matching `tok-fallback-line-*` rules. Configure an instance-wide default with `defaultFallback: "color-lines"`. Explicit `plaintext`, `text`, `txt`, and `plain` IDs are never decorated.
-
-## Wrapper control
-
-Set `wrap: false` to return only token spans and escaped text.
-
-```ts
-const fragment = yuirinx.highlight(code, {
-  lang: "javascript",
-  theme: "yuirinx-aurora",
-  wrap: false,
-});
-```
-
-This is useful when your component already owns the `<pre>` and `<code>` elements.
-
-## Extra classes
-
-```ts
-const html = yuirinx.highlight(code, {
-  lang: "json",
-  theme: "yuirinx-pearl",
-  preClass: "docs-code shadow-card",
-  codeClass: "source-code",
-});
-```
-
-Class values are sanitized before rendering.
-
-## Recommended container CSS
+The theme sets the text and background colors. Add your own spacing and typography.
 
 ```css
 .yuirinx {
-  position: relative;
   margin: 0;
   overflow-x: auto;
-  border: 1px solid rgb(127 127 127 / 16%);
-  border-radius: 16px;
-  padding: 1.25rem 1.4rem;
-  box-shadow: 0 18px 50px rgb(0 0 0 / 14%);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  white-space: pre;
-  tab-size: 2;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font:
+    0.875rem/1.6 ui-monospace,
+    monospace;
 }
 
 .yuirinx code {
@@ -149,10 +43,22 @@ Class values are sanitized before rendering.
 }
 ```
 
-## Render tokens yourself
+Use `preClass` and `codeClass` to add classes to the wrappers. Set `wrap: false` if your component already renders its own `<pre>` and `<code>` elements.
+
+## Handle an unknown language
+
+Yuirinx shows escaped plain text when the requested language is unavailable. Add `fallback: "color-lines"` to color whole lines using the active theme's palette.
 
 ```ts
-const tokens = yuirinx.tokenize(code, "typescript");
+const html = highlighter.highlight(code, {
+  lang: "my-dsl",
+  theme: yuirinxNoir,
+  fallback: "color-lines",
+});
 ```
 
-Use `escapeHtml()` before inserting token values into custom HTML. Frameworks that render token values as text nodes usually escape them automatically.
+The same input and theme produce the same colors in Node.js and the browser. `themeToCss()` includes the matching line classes. With no usable palette, the output stays plain. Explicit plaintext IDs such as `text` stay plain as well. Use `defaultFallback` to set this behavior for an entire highlighter.
+
+## Render tokens yourself
+
+Call `highlighter.tokenize(code, "typescript")` to get tokens with their type, text, and source offsets. Use framework text nodes or [escape the token values](security.md#render-source-as-text) when building your own HTML.
